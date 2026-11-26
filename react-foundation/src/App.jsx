@@ -3,9 +3,27 @@ import CoreConcept from "./components/CoreConcept";
 import Header from "./components/Header";
 import TabButton from "./components/TabButton";
 
+import { useState } from "react";
+
 function App() {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+  const [selectedTopic, setSelectedTopic] = useState(
+    "Please Choose A Topic...",
+  );
+
+  function handleClick(value) {
+    setSelectedTopic(value);
+    console.log(selectedTopic);
+  }
+
+=======
+>>>>>>> 56447fada979007f557e7aaf9d612d3513c09652
+>>>>>>> Stashed changes
   return (
     <div>
+      <button>Show Log</button>
       <Header />
       <main>
         <section id="core-concepts">

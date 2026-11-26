@@ -1,19 +1,12 @@
 import { useState } from "react";
 
-const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-
-export default function Dice() {
-  function rollDice() {
-    const random = Math.floor(Math.random() * 6);
-  }
+export default function App() {
+  const [price, setPrice] = useState(100);
 
   return (
-    <div style={{ textAlign: "center" }}>
-      <div style={{ fontSize: "120px" }}>
-        {"გამოიტანეთ სწორი კამათლის ემოჯი"}
-      </div>
-      <p>You rolled: გაგორებული მნიშვნელობა ციფრებში</p>
-      <button>Roll 🎲</button>
+    <div>
+      <h1>${price}</h1>
+      <button onClick={() => setPrice(75)}>apply discount</button>
     </div>
   );
 }
