@@ -1,27 +1,32 @@
 import { useState } from "react";
+import SnackCard from "./components/SnackCard";
+import { SNACKS } from "./data.js";
 
 export default function App() {
-  // {გვჭირდება useState რომ შევინახოთ არჩეული სნექი}
-  // და ფუნქია რომელიც დაგვეხმარება სნექის არჩევაში.
+  const [selectedSnack, setSelectedSnack] = useState(null);
 
   return (
     <main>
       <h1>Snack Picker</h1>
 
       <div className="snacks">
-        {/* map() ფუნქციის დახმარებით SNACKS მასივში არსებული ყველა სნექი გამოიტანოს ეკრანზე
-        მინიშნება გამოვიყენოთ SNACKS მასივი data.js-დან, ასევე SnackCard კომპონენტი და map() ფუნქცია
-        არ დაგავიწყდეთ key პარამეტრი რომელიც snack.id-ს ტოლი იქნება რადგან id უნიკალურია */}
+        {SNACKS.map((snack) => (
+          <SnackCard
+            snack={snack}
+            isSelected={selectedSnack && selectedSnack.id === snack.id}
+            onSelect={() => setSelectedSnack(snack)}
+          />
+        ))}
       </div>
 
-      {/*
-      თუ არ არის არჩეული სნექი მაშინ დაეწეროს pick a snack, 
-      ხოლო თუ არის არჩეული სნექი მაშინ გამოიტანოს სნექის ემოჯი, სახელი და ფასი.
-      <p>Pick a snack!</p>
-      <p>
-        You picked {emoji} {name} —{" "}
-        {price} ₾
-      </p> */}
+      {!selectedSnack ? (
+        <p>Pick a snack!</p>
+      ) : (
+        <p>
+          You picked {selectedSnack.emoji} {selectedSnack.name} —{" "}
+          {selectedSnack.price} ₾
+        </p>
+      )}
     </main>
   );
 }
