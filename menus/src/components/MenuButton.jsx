@@ -1,7 +1,6 @@
 export default function MenuButton({ children, isSelected, onSelect }) {
   return (
-    <button className={isSelected ? "active" : undefined} onClick={onSelect}>
-      {children}
-    </button>
+    //className prop-ის დახმარებით არჩეული ღილაკის სტილი უნდა იყოს განსხვავებული ანუ დავადოთ "active" კლასი. (className არის იგივე class attribute ოღონდ რეაქტის)
+    <button onClick={onSelect}>{children}</button>
   );
 }
