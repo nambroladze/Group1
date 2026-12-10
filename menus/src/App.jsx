@@ -4,11 +4,8 @@ import MenuButton from "./components/MenuButton";
 import MenuSection from "./components/MenuSection";
 
 export default function App() {
-  // აუცილებლად დაგჭირდებათ state-ი, რადგან UI უნდა განახლდეს როდესაც მენიუს ავირჩევთ
-
   const [selectedMenuId, setSelectedMenuId] = useState(null);
-
-  console.log(selectedMenuId);
+  const selectedMenu = MENU.find((m) => m.id === selectedMenuId);
 
   return (
     <main>
@@ -20,9 +17,12 @@ export default function App() {
           </MenuButton>
         ))}
       </div>
-      {/* {conditional rendering-ის დახმარებით დავწეროთ ან "Choose a menu." ან გამოვიტანოთ არჩეული სექცია (MenuSection)} */}
-      {/* <p className="hint">Choose a menu.</p> */}
-      {/* <MenuSection section={} /> */}
+
+      {selectedMenu ? (
+        <MenuSection section={selectedMenu} />
+      ) : (
+        <p className="hint">Choose a menu.</p>
+      )}
     </main>
   );
 }
